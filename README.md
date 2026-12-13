@@ -45,7 +45,7 @@ sbatch --array=1-3,5-8,10-13%4 protscape-cagnn/slurm/run_arm.sbatch
 sbatch --array=1-5 protscape-cagnn/slurm/eval_paper_metric.sbatch
 python -I protscape-cagnn/paired.py          # -> diagnostic/paper_metric/{summary.csv,paired_intervals.txt}
 # 5. Voie légère, niveau médicament (258 maladies)
-sbatch protscape-cagnn/slurm/drug4_fix.sbatch     # puis : python -I protscape-cagnn/cmp4.py
+sbatch protscape-cagnn/slurm/drug4_fix.sbatch     # puis : python -I protscape-cagnn/cmp4.py --out why/drug4
 python -I protscape-cagnn/drug2.py; python -I protscape-cagnn/prot2.py   # régression à noyau (39 et 15 maladies)
 # 6. Partie (A) : TxGNN regroupé au niveau protéine (bras A et C, graines 1–5)
 sbatch --export=ALL,ARM=A,SEED=1 protscape-cagnn/slurm/score_pairs.sbatch

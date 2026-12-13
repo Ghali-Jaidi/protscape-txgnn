@@ -66,12 +66,16 @@ def main():
         m, lo, hi = ci(w[c])
         print("  %-20s %.4f  [%.4f, %.4f]" % (c, m, lo, hi))
     print("\npaired differences")
-    if {"psseq", "seq"} <= set(w):
-        gap("ProtScape+sequence - sequence alone", w.psseq, w.seq)
+    if {"psseq", "seqm"} <= set(w):
+        gap("ProtScape+sequence - sequence alone (matched, seqm)", w.psseq, w.seqm)
     if {"psseq", "scram"} <= set(w):
         gap("ProtScape+sequence - scrambled version", w.psseq, w.scram)
-    if {"ps", "seq"} <= set(w):
-        gap("ProtScape alone - sequence alone", w.ps, w.seq)
+    if {"ps", "seqm"} <= set(w):
+        gap("ProtScape alone - sequence alone (matched, seqm)", w.ps, w.seqm)
+    if {"seqm", "seq"} <= set(w):
+        # `seq` picks its targets differently from psseq and lacks its drug-level ESM-2 term, so it is NOT
+        # a clean baseline; this line measures that difference. Do not compare psseq with `seq`.
+        gap("matched - unmatched sequence arm (construction effect only)", w.seqm, w.seq)
     if {"psseq", "ridge"} <= set(w):
         gap("ABMIL - ridge on the averaged contexts", w.psseq, w.ridge)
 
